@@ -1,0 +1,56 @@
+# Sample TokenMeter config — MiMo flagship listed first with the biggest budget.
+
+storage:
+  db_path: "tokenmeter-sample.db"
+
+reports:
+  default_window: "7d"
+  format: "markdown"
+  top_models: 10
+
+providers:
+  - name: "mimo"             # flagship — first, highest scale
+    api_key: "synthetic"
+    scale: 1.4
+    label: "MiMo flagship"
+  - name: "anthropic"
+    api_key: "synthetic"
+    scale: 0.9
+  - name: "openai"
+    api_key: "synthetic"
+    scale: 0.8
+  - name: "xai"
+    api_key: "synthetic"
+    scale: 0.5
+  - name: "google"
+    api_key: "synthetic"
+    scale: 0.6
+
+budgets:
+  - provider: "mimo"
+    period: "monthly"
+    hard_cap_usd: 4000.0       # biggest single-provider budget — MiMo flagship
+    daily_cap_usd: 200.0
+    label: "MiMo flagship"
+  - provider: "anthropic"
+    period: "monthly"
+    hard_cap_usd: 1500.0
+  - provider: "openai"
+    period: "monthly"
+    hard_cap_usd: 1200.0
+  - provider: "xai"
+    period: "monthly"
+    hard_cap_usd: 400.0
+  - provider: "google"
+    period: "monthly"
+    hard_cap_usd: 400.0
+  - provider: "global"
+    period: "monthly"
+    hard_cap_usd: 8000.0
+
+alerts:
+  anomaly_zscore: 1.8
+  sinks:
+    console: true
+    file: "alerts.log"
+    webhook: null

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenmeter"
+version = "0.1.0"
+description = "7-module LLM token spend dashboard with cross-provider tracking. MiMo flagship + Hermes."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "marqo404", email = "marqonahhasyimmuzadi@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["llm-ops", "token-tracking", "cost-monitoring", "mimo", "hermes-agent"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "click>=8.1",
+    "rich>=13.7",
+    "pyyaml>=6",
+    "python-dateutil>=2.9",
+]
+
+[project.scripts]
+tokenmeter = "src.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/marqo404/TokenMeter"
+Issues   = "https://github.com/marqo404/TokenMeter/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

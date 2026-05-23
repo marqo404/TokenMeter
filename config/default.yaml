@@ -1,0 +1,57 @@
+# TokenMeter default config
+# env override: TOKENMETER_<SECTION>_<KEY> (e.g. TOKENMETER_STORAGE_DB_PATH)
+
+storage:
+  db_path: "tokenmeter.db"
+
+reports:
+  default_window: "7d"
+  format: "console"
+  top_models: 8
+
+providers:
+  - name: "mimo"          # flagship — listed first, biggest budget
+    api_key: "${TOKENMETER_MIMO_API_KEY:-synthetic}"
+    scale: 1.0
+    label: "MiMo flagship"
+  - name: "anthropic"
+    api_key: "${TOKENMETER_ANTHROPIC_API_KEY:-synthetic}"
+    scale: 1.0
+  - name: "openai"
+    api_key: "${TOKENMETER_OPENAI_API_KEY:-synthetic}"
+    scale: 1.0
+  - name: "xai"
+    api_key: "${TOKENMETER_XAI_API_KEY:-synthetic}"
+    scale: 1.0
+  - name: "google"
+    api_key: "${TOKENMETER_GOOGLE_API_KEY:-synthetic}"
+    scale: 1.0
+
+budgets:
+  - provider: "mimo"
+    period: "monthly"
+    hard_cap_usd: 2000.0
+    daily_cap_usd: 120.0
+    label: "MiMo flagship"
+  - provider: "anthropic"
+    period: "monthly"
+    hard_cap_usd: 1500.0
+  - provider: "openai"
+    period: "monthly"
+    hard_cap_usd: 1200.0
+  - provider: "xai"
+    period: "monthly"
+    hard_cap_usd: 400.0
+  - provider: "google"
+    period: "monthly"
+    hard_cap_usd: 400.0
+  - provider: "global"
+    period: "monthly"
+    hard_cap_usd: 5000.0
+
+alerts:
+  anomaly_zscore: 2.0
+  sinks:
+    console: true
+    file: null
+    webhook: null
